@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Collection — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Page Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E5DFD5]">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63] mb-2">Aself-Craft Collection</p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold">Printed &amp; Signature Tees</h1>
+      </div>
+      <a href="/customize" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EAE3D5] border border-[#D6C7B2] text-xs font-semibold uppercase tracking-wider hover:bg-[#D6C7B2] transition">
+        Prefer to Design Your Own? &rarr;
+      </a>
+    </div>
+
+    <!-- Search & Sort Controls -->
+    <div class="mt-8 flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+      <div class="relative flex-1 max-w-md">
+        <input
+          type="search"
+          id="shop-search"
+          placeholder="Search oversized, anime, minimalist, couple..."
+          class="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#E5DFD5] text-sm focus:outline-none focus:border-[#111111]"
+        />
+        <svg class="w-4 h-4 text-[#6F6A63] absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label for="shop-sort" class="text-xs font-semibold uppercase tracking-wider text-[#6F6A63]">Sort:</label>
+        <select id="shop-sort" class="px-4 py-2.5 rounded-full bg-white border border-[#E5DFD5] text-sm focus:outline-none focus:border-[#111111]">
+          <option value="newest">Newest Arrivals</option>
+          <option value="bestseller">Best Sellers</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div id="category-filters" class="mt-6 flex flex-wrap gap-2.5">
+      <button type="button" data-cat="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#111111] text-white transition">
+        All Categories
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="shop-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="col-span-full flex justify-center py-16"><div class="spinner"></div></div>
+    </div>
+  </main>
+
+  <!-- Product Detail & Reviews Modal -->
+  <dialog id="product-modal" closedby="any" aria-labelledby="modal-product-title" class="w-full max-w-4xl">
+    <div id="modal-product-body" class="p-6 sm:p-8 max-h-[88vh] overflow-y-auto"></div>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/shop.js"></script>
+</body>
+</html>

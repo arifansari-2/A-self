@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+    <section class="text-center space-y-4">
+      <p class="text-xs uppercase tracking-[0.26em] text-[#6F6A63]">Our Atelier</p>
+      <h1 class="font-serif-display text-5xl sm:text-6xl font-semibold">Create Your Style.<br/>Wear Your Identity.</h1>
+      <p class="text-base text-[#2B2B2B] max-w-2xl mx-auto leading-relaxed">
+        Founded on the belief that everyday essentials should carry personal meaning, Aself-Craft pairs architectural heavyweight cotton garments with an interactive customization studio.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80" alt="Aself-Craft Fabrics" class="rounded-3xl object-cover aspect-[4/3] shadow-md" />
+      <div class="space-y-4">
+        <h2 class="font-serif-display text-3xl font-semibold">Crafted Without Compromise</h2>
+        <p class="text-sm text-[#2B2B2B] leading-relaxed">
+          Every Aself-Craft silhouette is knitted from 100% combed organic cotton (210–280 GSM), pre-shrunk, and enzyme-washed for a structured yet velvety drape.
+        </p>
+        <p class="text-sm text-[#2B2B2B] leading-relaxed">
+          Whether you select a curated graphic from our seasonal drops or upload your own artwork into our studio, we print using archival-grade water-based and DTF inks built to outlast trends.
+        </p>
+        <div class="pt-2 flex gap-4">
+          <a href="/shop" class="px-6 py-3 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider">Explore Collection</a>
+          <a href="/customize" class="px-6 py-3 rounded-full border border-[#111111] text-xs font-semibold uppercase tracking-wider">Open Studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.AselfApp.renderNavbar('about');
+      window.AselfApp.renderFooter();
+    });
+  </script>
+</body>
+</html>

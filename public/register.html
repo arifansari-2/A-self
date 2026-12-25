@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-md mx-auto px-4 py-16">
+    <div class="bg-white rounded-3xl border border-[#E5DFD5] p-8 shadow-sm space-y-6">
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63] mb-1">Join Aself-Craft</p>
+        <h1 class="font-serif-display text-4xl font-semibold">Create Account</h1>
+      </div>
+
+      <form id="register-form" class="space-y-4">
+        <div>
+          <label for="name" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Full Name</label>
+          <input type="text" id="name" required minlength="2" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label for="email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Email</label>
+          <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label for="phone" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Phone (Optional)</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label for="password" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Password</label>
+          <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#2B2B2B] transition">
+          Create Account
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-[#6F6A63]">
+        Already have an account? <a href="/login" class="font-semibold text-[#111111] underline">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { apiFetch, setAuth, showToast, renderNavbar, renderFooter } = window.AselfApp;
+      renderNavbar('register');
+      renderFooter();
+
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('name').value.trim(),
+              email: document.getElementById('email').value.trim(),
+              phone: document.getElementById('phone').value.trim(),
+              password: document.getElementById('password').value
+            })
+          });
+          setAuth(res.token, res.user);
+          showToast('Account created! Welcome to Aself-Craft.');
+          setTimeout(() => { window.location.href = '/profile'; }, 400);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

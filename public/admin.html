@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login View -->
+    <section id="admin-login-view" class="max-w-md mx-auto bg-white rounded-3xl border border-[#E5DFD5] p-8 shadow-sm space-y-6">
+      <div class="text-center">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63] mb-1">Protected Portal</p>
+        <h1 class="font-serif-display text-4xl font-semibold">Admin Sign In</h1>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="adm-email" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Admin Email</label>
+          <input type="email" id="adm-email" required placeholder="admin@aselfcraft.com" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label for="adm-pass" class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Password</label>
+          <input type="password" id="adm-pass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#2B2B2B]">
+          Access Dashboard
+        </button>
+      </form>
+      <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-xs text-[#6F6A63]">
+        <strong class="text-[#111111]">Default Admin:</strong> admin@aselfcraft.com / Admin@123456
+      </div>
+    </section>
+
+    <!-- Admin Dashboard View -->
+    <section id="admin-dashboard-view" class="hidden space-y-8">
+      <div class="pb-6 border-b border-[#E5DFD5] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63] mb-1">Operations &amp; Catalog</p>
+          <h1 class="font-serif-display text-4xl font-semibold">Aself-Craft Admin</h1>
+        </div>
+        <button type="button" id="admin-logout-btn" class="px-5 py-2.5 rounded-full border border-[#111111] text-xs font-semibold uppercase tracking-wider hover:bg-[#111111] hover:text-white transition">
+          Admin Logout
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div id="admin-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-[#E5DFD5] pb-3">
+        <button type="button" data-tab="products" class="adm-tab px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#111111] text-white">Products &amp; Inventory</button>
+        <button type="button" data-tab="categories" class="adm-tab px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E5DFD5] text-[#6F6A63]">Categories</button>
+        <button type="button" data-tab="orders" class="adm-tab px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E5DFD5] text-[#6F6A63]">Orders</button>
+        <button type="button" data-tab="customers" class="adm-tab px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-white border border-[#E5DFD5] text-[#6F6A63]">Customers</button>
+      </div>
+
+      <div id="admin-tab-content"></div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Product Modal -->
+  <dialog id="product-form-modal" closedby="any" aria-labelledby="pf-title" class="w-full max-w-xl">
+    <form id="product-form" class="p-6 sm:p-8 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h2 id="pf-title" class="font-serif-display text-2xl font-semibold">Add Product</h2>
+        <button type="button" id="pf-close" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border border-[#E5DFD5]">Close</button>
+      </div>
+      <input type="hidden" id="pf-id" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Product Name</label>
+          <input type="text" id="pf-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Category</label>
+          <select id="pf-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm"></select>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Price ($)</label>
+          <input type="number" step="0.01" id="pf-price" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Compare Price</label>
+          <input type="number" step="0.01" id="pf-compare" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Stock</label>
+          <input type="number" id="pf-stock" required value="30" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">Image URL</label>
+        <input type="url" id="pf-image" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Sizes (comma-separated)</label>
+          <input type="text" id="pf-sizes" value="S,M,L,XL,XXL" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Colors (hex comma-separated)</label>
+          <input type="text" id="pf-colors" value="#111111,#FFFFFF,#D6C7B2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">Description</label>
+        <textarea id="pf-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm"></textarea>
+      </div>
+      <div class="flex gap-6 text-xs font-semibold">
+        <label class="inline-flex items-center gap-2"><input type="checkbox" id="pf-featured" class="accent-[#111111]" /> Featured</label>
+        <label class="inline-flex items-center gap-2"><input type="checkbox" id="pf-bestseller" class="accent-[#111111]" /> Best Seller</label>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider">Save Product</button>
+    </form>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

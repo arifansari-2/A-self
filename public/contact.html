@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 space-y-5">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63]">Get in Touch</p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold">Contact Studio</h1>
+        <p class="text-sm text-[#2B2B2B] leading-relaxed">
+          Have questions about custom bulk orders, sizing, or an existing shipment? Send us a note and our atelier team will respond within 24 hours.
+        </p>
+        <div class="p-6 rounded-2xl bg-white border border-[#E5DFD5] space-y-3 text-sm">
+          <p><strong>Atelier Address:</strong> 742 Mercer Street, New York, NY 10012</p>
+          <p><strong>Email:</strong> studio@aselfcraft.com</p>
+          <p><strong>Hours:</strong> Mon–Fri, 9:00 AM – 6:00 PM EST</p>
+        </div>
+      </div>
+
+      <form id="contact-form" class="md:col-span-7 bg-white rounded-3xl border border-[#E5DFD5] p-6 sm:p-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="ct-name" class="block text-xs font-semibold uppercase tracking-wider mb-1">Name</label>
+            <input type="text" id="ct-name" required minlength="2" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+          </div>
+          <div>
+            <label for="ct-email" class="block text-xs font-semibold uppercase tracking-wider mb-1">Email</label>
+            <input type="email" id="ct-email" required class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="ct-subject" class="block text-xs font-semibold uppercase tracking-wider mb-1">Subject</label>
+          <input type="text" id="ct-subject" required placeholder="Order inquiry, custom print, sizing..." class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+        </div>
+        <div>
+          <label for="ct-message" class="block text-xs font-semibold uppercase tracking-wider mb-1">Message</label>
+          <textarea id="ct-message" required minlength="10" rows="4" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm"></textarea>
+        </div>
+        <button type="submit" id="ct-submit" class="w-full py-3.5 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#2B2B2B]">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { apiFetch, showToast, renderNavbar, renderFooter } = window.AselfApp;
+      renderNavbar('contact');
+      renderFooter();
+
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('ct-submit');
+        btn.disabled = true;
+        try {
+          const res = await apiFetch('/api/contact', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('ct-name').value.trim(),
+              email: document.getElementById('ct-email').value.trim(),
+              subject: document.getElementById('ct-subject').value.trim(),
+              message: document.getElementById('ct-message').value.trim()
+            })
+          });
+          showToast(res.message);
+          e.target.reset();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

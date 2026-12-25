@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --ink: #111111;
+  --ink-soft: #2B2B2B;
+  --stone: #6F6A63;
+  --sand: #D6C7B2;
+  --beige: #EAE3D5;
+  --alabaster: #FAF8F5;
+  --white: #FFFFFF;
+  --border: #E5DFD5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--alabaster);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Unique Text-Based & Emblem Aself-Craft Logo */
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-emblem {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.brand-wordmark:hover .brand-emblem {
+  transform: scale(1.05);
+}
+
+.brand-text-group {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-text-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-wordmark-main {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+}
+
+.brand-wordmark-slash {
+  color: var(--sand);
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.brand-wordmark-sub {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+}
+
+.brand-tagline-micro {
+  font-size: 0.52rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-top: 0.2rem;
+}
+
+/* Modern Dialog Rules (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0;
+  background: var(--white);
+  color: var(--ink);
+  max-width: 92vw;
+  box-shadow: 0 25px 50px -12px rgba(17, 17, 17, 0.25);
+}
+
+dialog::backdrop {
+  background: rgba(17, 17, 17, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Product Card Hover */
+.product-card-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card-img {
+  transform: scale(1.05);
+}
+
+/* Smooth fade-in */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out forwards;
+}
+
+/* Loading spinner */
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--beige);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Toast notifications */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 24rem;
+}
+
+.toast-item {
+  padding: 0.875rem 1.15rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(17, 17, 17, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: fadeUp 0.25s ease-out;
+}
+
+.toast-success {
+  background: #111111;
+  color: #FAF8F5;
+  border: 1px solid #2B2B2B;
+}
+
+.toast-error {
+  background: #991B1B;
+  color: #FFFFFF;
+}
+
+.toast-info {
+  background: #EAE3D5;
+  color: #111111;
+  border: 1px solid #D6C7B2;
+}

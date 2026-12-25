@@ -1,0 +1,300 @@
+const SQLITE_SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  phone TEXT DEFAULT '',
+  address TEXT DEFAULT '',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT DEFAULT 'admin',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE,
+  slug TEXT NOT NULL UNIQUE,
+  description TEXT DEFAULT '',
+  image_url TEXT DEFAULT '',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  category_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  price REAL NOT NULL,
+  compare_at_price REAL,
+  image_url TEXT NOT NULL,
+  available_sizes TEXT NOT NULL DEFAULT '["S","M","L","XL","XXL"]',
+  available_colors TEXT NOT NULL DEFAULT '["#111111","#FFFFFF","#D6C7B2"]',
+  stock INTEGER NOT NULL DEFAULT 50,
+  is_featured INTEGER NOT NULL DEFAULT 0,
+  is_bestseller INTEGER NOT NULL DEFAULT 0,
+  rating_avg REAL NOT NULL DEFAULT 4.8,
+  review_count INTEGER NOT NULL DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS custom_designs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  session_id TEXT,
+  title TEXT NOT NULL DEFAULT 'Custom Aself-Craft Tee',
+  tshirt_color TEXT NOT NULL DEFAULT '#111111',
+  size TEXT NOT NULL DEFAULT 'L',
+  front_elements_json TEXT NOT NULL DEFAULT '[]',
+  back_elements_json TEXT NOT NULL DEFAULT '[]',
+  front_preview_url TEXT DEFAULT '',
+  back_preview_url TEXT DEFAULT '',
+  unit_price REAL NOT NULL DEFAULT 39.00,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  session_id TEXT,
+  product_id INTEGER,
+  custom_design_id INTEGER,
+  quantity INTEGER NOT NULL DEFAULT 1,
+  size TEXT NOT NULL DEFAULT 'L',
+  color TEXT NOT NULL DEFAULT '#111111',
+  unit_price REAL NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+  FOREIGN KEY (custom_design_id) REFERENCES custom_designs(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_number TEXT NOT NULL UNIQUE,
+  user_id INTEGER,
+  customer_name TEXT NOT NULL,
+  customer_email TEXT NOT NULL,
+  customer_phone TEXT NOT NULL,
+  shipping_address TEXT NOT NULL,
+  subtotal REAL NOT NULL,
+  shipping_fee REAL NOT NULL DEFAULT 0,
+  total_price REAL NOT NULL,
+  payment_method TEXT NOT NULL DEFAULT 'COD',
+  payment_status TEXT NOT NULL DEFAULT 'Pending',
+  status TEXT NOT NULL DEFAULT 'Pending',
+  notes TEXT DEFAULT '',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  order_id INTEGER NOT NULL,
+  product_id INTEGER,
+  custom_design_id INTEGER,
+  item_name TEXT NOT NULL,
+  item_image TEXT DEFAULT '',
+  size TEXT NOT NULL,
+  color TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  unit_price REAL NOT NULL,
+  custom_preview_front TEXT DEFAULT '',
+  custom_preview_back TEXT DEFAULT '',
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
+  FOREIGN KEY (custom_design_id) REFERENCES custom_designs(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS wishlist_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  product_id INTEGER NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(user_id, product_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  product_id INTEGER NOT NULL,
+  user_id INTEGER,
+  author_name TEXT NOT NULL,
+  rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+  comment TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+`;
+
+const POSTGRES_SCHEMA = `
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  phone TEXT DEFAULT '',
+  address TEXT DEFAULT '',
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS admins (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT DEFAULT 'admin',
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  slug TEXT NOT NULL UNIQUE,
+  description TEXT DEFAULT '',
+  image_url TEXT DEFAULT '',
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  price DOUBLE PRECISION NOT NULL,
+  compare_at_price DOUBLE PRECISION,
+  image_url TEXT NOT NULL,
+  available_sizes TEXT NOT NULL DEFAULT '["S","M","L","XL","XXL"]',
+  available_colors TEXT NOT NULL DEFAULT '["#111111","#FFFFFF","#D6C7B2"]',
+  stock INTEGER NOT NULL DEFAULT 50,
+  is_featured INTEGER NOT NULL DEFAULT 0,
+  is_bestseller INTEGER NOT NULL DEFAULT 0,
+  rating_avg DOUBLE PRECISION NOT NULL DEFAULT 4.8,
+  review_count INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS custom_designs (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  session_id TEXT,
+  title TEXT NOT NULL DEFAULT 'Custom Aself-Craft Tee',
+  tshirt_color TEXT NOT NULL DEFAULT '#111111',
+  size TEXT NOT NULL DEFAULT 'L',
+  front_elements_json TEXT NOT NULL DEFAULT '[]',
+  back_elements_json TEXT NOT NULL DEFAULT '[]',
+  front_preview_url TEXT DEFAULT '',
+  back_preview_url TEXT DEFAULT '',
+  unit_price DOUBLE PRECISION NOT NULL DEFAULT 39.00,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  session_id TEXT,
+  product_id INTEGER REFERENCES products(id) ON DELETE CASCADE,
+  custom_design_id INTEGER REFERENCES custom_designs(id) ON DELETE CASCADE,
+  quantity INTEGER NOT NULL DEFAULT 1,
+  size TEXT NOT NULL DEFAULT 'L',
+  color TEXT NOT NULL DEFAULT '#111111',
+  unit_price DOUBLE PRECISION NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  order_number TEXT NOT NULL UNIQUE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  customer_name TEXT NOT NULL,
+  customer_email TEXT NOT NULL,
+  customer_phone TEXT NOT NULL,
+  shipping_address TEXT NOT NULL,
+  subtotal DOUBLE PRECISION NOT NULL,
+  shipping_fee DOUBLE PRECISION NOT NULL DEFAULT 0,
+  total_price DOUBLE PRECISION NOT NULL,
+  payment_method TEXT NOT NULL DEFAULT 'COD',
+  payment_status TEXT NOT NULL DEFAULT 'Pending',
+  status TEXT NOT NULL DEFAULT 'Pending',
+  notes TEXT DEFAULT '',
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id SERIAL PRIMARY KEY,
+  order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
+  custom_design_id INTEGER REFERENCES custom_designs(id) ON DELETE SET NULL,
+  item_name TEXT NOT NULL,
+  item_image TEXT DEFAULT '',
+  size TEXT NOT NULL,
+  color TEXT NOT NULL,
+  quantity INTEGER NOT NULL,
+  unit_price DOUBLE PRECISION NOT NULL,
+  custom_preview_front TEXT DEFAULT '',
+  custom_preview_back TEXT DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS wishlist_items (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(user_id, product_id)
+);
+
+CREATE TABLE IF NOT EXISTS reviews (
+  id SERIAL PRIMARY KEY,
+  product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  author_name TEXT NOT NULL,
+  rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+  comment TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id SERIAL PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);
+`;
+
+module.exports = { SQLITE_SCHEMA, POSTGRES_SCHEMA };

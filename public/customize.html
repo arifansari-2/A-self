@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customization Studio — Aself-Craft</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-[#FAF8F5] text-[#111111]">
+  <header id="site-header"></header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5DFD5]">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[#6F6A63] mb-1">Aself-Craft Atelier</p>
+        <h1 class="font-serif-display text-4xl font-semibold">T-Shirt Customization Studio</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <p class="text-[11px] uppercase tracking-wider text-[#6F6A63]">Live Studio Price</p>
+          <p id="studio-price" class="font-serif-display text-3xl font-semibold">$34.00</p>
+        </div>
+        <button type="button" id="add-custom-cart-btn" class="px-6 py-3 rounded-full bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#2B2B2B] transition shadow-md">
+          Add Custom Tee to Bag
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Interactive Canvas Preview -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-[#E5DFD5] p-5 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <div class="inline-flex rounded-full bg-[#FAF8F5] p-1 border border-[#E5DFD5]">
+            <button type="button" id="view-front-btn" class="px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#111111] text-white transition">
+              Front View
+            </button>
+            <button type="button" id="view-back-btn" class="px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-[#6F6A63] hover:text-[#111111] transition">
+              Back View
+            </button>
+          </div>
+          <span class="text-xs text-[#6F6A63] hidden sm:inline">Drag elements on canvas to reposition</span>
+        </div>
+
+        <div class="relative flex justify-center items-center bg-[#FAF8F5] rounded-2xl border border-[#E5DFD5] p-4">
+          <canvas id="tshirt-canvas" width="520" height="580" class="max-w-full h-auto cursor-grab active:cursor-grabbing touch-none"></canvas>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6F6A63]">
+          <span>Print Area: Dashed frame &bull; Drag to move, use slider to resize</span>
+          <button type="button" id="clear-side-btn" class="text-red-700 hover:underline font-medium">Clear Current Side</button>
+        </div>
+      </div>
+
+      <!-- Right: Studio Controls -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Garment Options -->
+        <section class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-5">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6F6A63]">1. Garment &amp; Fit</h2>
+
+          <div>
+            <label for="design-title" class="block text-xs font-semibold mb-1.5">Design Name</label>
+            <input type="text" id="design-title" value="My Aself-Craft Edition" maxlength="60" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold mb-2">T-Shirt Color</p>
+            <div id="color-swatches" class="flex flex-wrap gap-2.5">
+              <button type="button" data-tee-color="#111111" title="Obsidian Black" class="w-8 h-8 rounded-full bg-[#111111] border border-[#D6C7B2] ring-2 ring-[#111111] ring-offset-2"></button>
+              <button type="button" data-tee-color="#FFFFFF" title="Pure White" class="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#D6C7B2]"></button>
+              <button type="button" data-tee-color="#D6C7B2" title="Warm Beige" class="w-8 h-8 rounded-full bg-[#D6C7B2] border border-[#D6C7B2]"></button>
+              <button type="button" data-tee-color="#EAE3D5" title="Alabaster Sand" class="w-8 h-8 rounded-full bg-[#EAE3D5] border border-[#D6C7B2]"></button>
+              <button type="button" data-tee-color="#363432" title="Charcoal" class="w-8 h-8 rounded-full bg-[#363432] border border-[#D6C7B2]"></button>
+              <button type="button" data-tee-color="#7C8477" title="Muted Sage" class="w-8 h-8 rounded-full bg-[#7C8477] border border-[#D6C7B2]"></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-xs font-semibold mb-2">Size</p>
+              <div id="size-buttons" class="flex flex-wrap gap-1.5">
+                <button type="button" data-tee-size="S" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5DFD5]">S</button>
+                <button type="button" data-tee-size="M" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5DFD5]">M</button>
+                <button type="button" data-tee-size="L" class="px-3 py-1.5 rounded-lg text-xs font-semibold border bg-[#111111] text-white border-[#111111]">L</button>
+                <button type="button" data-tee-size="XL" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5DFD5]">XL</button>
+                <button type="button" data-tee-size="XXL" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5DFD5]">XXL</button>
+              </div>
+            </div>
+            <div>
+              <label for="tee-qty" class="block text-xs font-semibold mb-2">Quantity</label>
+              <input type="number" id="tee-qty" min="1" max="20" value="1" class="w-full px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Text -->
+        <section class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-4">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6F6A63]">2. Add Custom Typography</h2>
+          <div class="flex gap-2">
+            <input type="text" id="text-input" placeholder="e.g. ASELF ATELIER" class="flex-1 px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-sm" />
+            <button type="button" id="add-text-btn" class="px-5 py-2.5 rounded-xl bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#2B2B2B]">
+              Add Text
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="text-font" class="block text-[11px] font-semibold text-[#6F6A63] mb-1">Font Family</label>
+              <select id="text-font" class="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E5DFD5] text-xs">
+                <option value="'Cormorant Garamond', Georgia, serif">Cormorant Editorial</option>
+                <option value="'Plus Jakarta Sans', sans-serif">Modern Sans</option>
+                <option value="'Courier New', monospace">Studio Mono</option>
+                <option value="Impact, sans-serif">Bold Streetwear</option>
+                <option value="Georgia, serif">Classic Serif</option>
+              </select>
+            </div>
+            <div>
+              <label for="text-color" class="block text-[11px] font-semibold text-[#6F6A63] mb-1">Text Color</label>
+              <div class="flex items-center gap-2">
+                <input type="color" id="text-color" value="#FAF8F5" class="w-10 h-9 rounded cursor-pointer border border-[#E5DFD5] bg-transparent" />
+                <span id="text-color-hex" class="text-xs text-[#6F6A63]">#FAF8F5</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upload Image -->
+        <section class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-3">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6F6A63]">3. Upload Artwork (PNG, JPG, JPEG)</h2>
+          <label class="flex flex-col items-center justify-center border-2 border-dashed border-[#D6C7B2] rounded-2xl p-5 bg-[#FAF8F5] hover:bg-[#EAE3D5]/50 cursor-pointer transition">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#111111]">Choose Image File</span>
+            <span class="text-[11px] text-[#6F6A63] mt-1">Max 5MB &bull; +$2.00 per artwork</span>
+            <input type="file" id="image-upload" accept="image/png,image/jpeg,image/jpg" class="hidden" />
+          </label>
+        </section>
+
+        <!-- Selected Element Controls -->
+        <section id="element-inspector" class="bg-white rounded-2xl border border-[#E5DFD5] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-[#6F6A63]">4. Layer Controls</h2>
+            <button type="button" id="remove-selected-btn" class="hidden text-xs font-semibold text-red-700 hover:underline">Remove Selected</button>
+          </div>
+          <div id="inspector-empty" class="text-xs text-[#6F6A63]">
+            Click any text or image on the T-shirt to resize, edit, or remove it.
+          </div>
+          <div id="inspector-active" class="hidden space-y-3">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold">Scale / Size</span>
+                <span id="scale-val">100%</span>
+              </div>
+              <input type="range" id="element-scale" min="25" max="240" value="100" class="w-full accent-[#111111]" />
+            </div>
+            <div id="layers-list" class="space-y-1.5 pt-2 border-t border-[#E5DFD5]"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/customize.js"></script>
+</body>
+</html>

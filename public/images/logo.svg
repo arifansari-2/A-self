@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#111111"/>
+  <!-- Architectural Atelier Frame -->
+  <rect x="6" y="6" width="52" height="52" rx="10" stroke="#D6C7B2" stroke-width="1.5" stroke-opacity="0.45"/>
+  <!-- Stylized 'A' + Collar/Craft Cut Monogram -->
+  <path d="M21 44L31 18L41 44" stroke="#FAF8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.5 36H37.5" stroke="#D6C7B2" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Precision Craft / Stitch Accent ('C' arc) -->
+  <path d="M46 24.5C43.8 21.8 40.5 20 36.8 20" stroke="#D6C7B2" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+  <circle cx="31" cy="14" r="1.8" fill="#D6C7B2"/>
+</svg>
